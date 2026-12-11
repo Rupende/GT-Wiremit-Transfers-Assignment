@@ -9,6 +9,8 @@ from app.errors import error_response
 from app.fees import calculate_fee, calculate_total, validate_amount
 from app.models import Customer, Recipient, Transfer, TRANSFER_STATUSES
 
+from flask import send_from_directory
+
 bp = Blueprint("api", __name__)
 
 
@@ -28,6 +30,11 @@ def serialize_transfer(t: Transfer) -> dict:
         "createdAt":    t.created_at.isoformat(),
         "updatedAt":    t.updated_at.isoformat(),
     }
+
+@bp.get("/")
+def index():
+    """Serve the simple web UI for the transfers API."""
+    return send_from_directory("static", "index.html")
 
 
 @bp.get("/health")
