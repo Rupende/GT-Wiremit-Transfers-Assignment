@@ -58,7 +58,7 @@ psql -U wiremit -d wiremit_test -f db/schema.sql
 flask --app app run
 
 
-### Option B — Docker 
+Option B — Docker 
 
 ```bash
 cp .env.example .env
@@ -77,7 +77,7 @@ compose up --build` to wipe the volume and reinitialize.
 
 ```
 
-### Run tests
+Run tests
 
 ```bash
 pytest -v
@@ -178,40 +178,3 @@ to be a product.
 
 ---
 
-## API Quick Reference
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/` | Web UI |
-| GET | `/health` | DB connectivity check |
-| POST | `/transfers` | Create a pending transfer |
-| GET | `/transfers/{id}` | Fetch one |
-| PATCH | `/transfers/{id}/cancel` | Cancel if still pending |
-| GET | `/customers/{id}/transfers` | List, newest first, optional `?status=` |
-
-Success: `{"data": ...}`. Errors: `{"error": "code", "message": "text"}`.
-Money in responses is a string (`"3.00"`) to preserve precision.
-
-```bash
-curl -X POST http://localhost:5000/transfers \
-  -H "Content-Type: application/json" \
-  -d '{"customerId": 1, "recipientId": 1, "amount": "100.00"}'
-```
-
-```json
-{
-  "data": {
-    "id": 13,
-    "amount": "100.00",
-    "fee": "3.00",
-    "total": "103.00",
-    "status": "PENDING",
-    "customerId": 1,
-    "recipientId": 1,
-    "createdAt": "2026-12-11T10:04:00+00:00",
-    "updatedAt": "2026-12-11T10:04:00+00:00"
-  }
-}
-```
-
-See `db/queries.sql` for the three analytical queries.
