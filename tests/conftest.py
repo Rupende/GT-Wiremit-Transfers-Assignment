@@ -6,7 +6,7 @@ from app import create_app
 from app.config import TestConfig
 from app.db import db as _db
 from app.models import Customer, Recipient, Transfer
-g
+
 
 @pytest.fixture(scope="session")
 def app():
